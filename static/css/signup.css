@@ -34,6 +34,12 @@ body {
   align-items: center;
 }
 
+.logo-link {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+}
+
 .logo-icon {
   width: 170px;
   display: block;
@@ -438,6 +444,10 @@ button:hover {
     align-items: center;
     justify-content: center;
     gap: 10px;
+  }
+
+  .logo-link {
+    margin-inline: 0;
   }
 
   .logo-box p {

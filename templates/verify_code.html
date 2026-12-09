@@ -19,7 +19,9 @@
         <!-- Left Panel -->
         <div class="left-panel">
             <div class="logo-box">
-                <img src="/static/images/Logo design for CGPA Hub-Photoroom.png" class="logo-icon" />
+                <a href="{{ url_for('landing') }}" class="logo-link" aria-label="EduPath home">
+                    <img src="{{ url_for('static', filename='images/Logo design for CGPA Hub-Photoroom.png') }}" class="logo-icon" alt="" />
+                </a>
                 <p></p>
                 <img src="/static/images/EduPath.png" alt="EduPath Logo" class="logo_name" />
             </div>
