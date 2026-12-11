@@ -30,12 +30,15 @@ const passwordRegex =
 function validatePassword() {
     const password = resetPasswordInput.value;
 
+    const meetsRequirements = passwordRegex.test(password);
+    resetPasswordInput.setAttribute("aria-invalid", password.length > 0 && !meetsRequirements);
+
     if (password.length === 0) {
         passwordRequirementMsg.innerText = "";
         return false;
     }
 
-    if (passwordRegex.test(password)) {
+    if (meetsRequirements) {
         passwordRequirementMsg.innerText = "✓ Password meets requirements";
         passwordRequirementMsg.style.color = "green";
         return true;

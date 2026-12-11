@@ -2,7 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: sans-serif;
+  font-family: Arial, sans-serif;
 }
 
 html, body {
@@ -166,9 +166,12 @@ body {
 
 /* Sidebar */
 .sidebar {
+  --sidebar-border: #7776B3;
+  --sidebar-accent: #1c5f9c;
   width: 270px;
-  background: #C4D9FF;
-  color: black;
+  background: #f4f3fa;
+  border-inline-end: 1px solid var(--sidebar-border);
+  color: #1e293b;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -178,9 +181,8 @@ body {
 }
 .sidebar .menu {
   list-style: none;
-  padding: 0;       
+  padding: 20px 12px 0;
   margin: 0;
-  padding-top: 20px;
 }
 
 .sidebar .menu li {
@@ -196,26 +198,29 @@ body {
 }
 
 .sidebar .menu li a {
-  color: black !important;   /* ← overrides Bootstrap's #0d6efd */
-  padding: 10px 20px;
-  border-radius: 5px;
+  color: inherit;
+  padding: 10px 12px;
+  border-radius: 8px;
   cursor: pointer;
   display: flex;
   gap: 15px;
   align-items: center;
-  text-decoration: none !important;  /* ← overrides Bootstrap underline */
-  -webkit-text-stroke: 0.3px;
+  text-decoration: none;
+}
+
+.sidebar .menu li a:hover {
+  background: #8c8bb6;
+}
+
+.sidebar .menu li a:focus-visible {
+  outline: 2px solid var(--sidebar-accent);
+  outline-offset: 2px;
 }
 
 .sidebar .menu li.active a {
-  background: white;
-  color: #747abc !important;  /* ← needs !important too */
+  background: #7776B3;
+  color: var(--sidebar-accent);
   font-weight: bold;
-  border-radius: 5px;
-}
-
-.sidebar .menu li:hover {
-  background: rgba(255,255,255,0.35);
 }
 
 /* Menu items that only appear in the phone drawer (About / Contact /
@@ -226,15 +231,10 @@ body {
 
 .sidebar .menu li.menu-divider {
   height: 1px;
-  margin: 6px 20px 14px;
-  background: rgba(0, 0, 0, 0.15);
+  margin: 6px 8px 14px;
+  background: var(--sidebar-border);
   border-radius: 0;
 }
-
-.sidebar .menu li.menu-divider:hover {
-  background: rgba(0, 0, 0, 0.15);
-}
-
 
 .logout {
   padding: 10px 20px;

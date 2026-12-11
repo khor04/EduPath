@@ -297,12 +297,15 @@ function validatePassword() {
     const passwordRegex =
         /^(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
 
+    const meetsRequirements = passwordRegex.test(password);
+    passwordInput.setAttribute("aria-invalid", password.length > 0 && !meetsRequirements);
+
     if (password.length === 0) {
         passwordRequirementMsg.innerText = "";
         return false;
     }
 
-    if (passwordRegex.test(password)) {
+    if (meetsRequirements) {
         passwordRequirementMsg.innerText = "✓ Password meets requirements";
         passwordRequirementMsg.style.color = "green";
         return true;
@@ -318,6 +321,8 @@ function validatePassword() {
 function checkPasswordMatch() {
     const password = passwordInput.value;
     const confirmPassword = confirmPasswordInput.value;
+
+    confirmPasswordInput.setAttribute("aria-invalid", confirmPassword.length > 0 && password !== confirmPassword);
 
     if (confirmPassword.length === 0) {
         passwordMatchMsg.innerText = "";

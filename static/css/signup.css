@@ -2,7 +2,7 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: sans-serif;
+  font-family: Arial, sans-serif;
 }
 
 body {
@@ -16,19 +16,26 @@ body {
   overflow-x: hidden;
 }
 
+.signup-container,
+.email-modal-box {
+  --auth-purple: #7776b3;
+  --auth-panel: #e9edf9;
+  --auth-lavender: #ebe3f7;
+}
+
 .signup-container {
   width: 90%;
   min-height: 86vh;
   margin: 40px auto;
   display: flex;
-  background: #cfe1ff;
+  background: var(--auth-panel);
   border-radius: 24px;
   overflow: hidden;
 }
 
 .left-panel {
   width: 40%;
-  background: #747abc;
+  background: var(--auth-purple);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -86,7 +93,7 @@ body {
   border: none;
   outline: none;
   border-radius: 18px;
-  background: #f0f4ff;
+  background: #FFFFFF;
   padding: 0 20px;
   font-size: 18px;
 }
@@ -98,14 +105,14 @@ body {
   height: 50px;
   border: none;
   border-radius: 28px;
-  background: #fff3a6;
-  color: #000;
+  background: var(--auth-purple);
+  color: #fff;
   font-size: 24px;
   font-weight: bold;
 }
 
 .signup-form input::placeholder {
-  color: #a5a5a5;
+  color: #878787be;
 }
 
 .signup-form select {
@@ -161,11 +168,6 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  background: #ffec75;
-  color: #000;
-}
-
 .select-box {
   position: relative;
   width: 100%;
@@ -179,7 +181,7 @@ button:hover {
   outline: none;
   padding: 0 45px 0 16px;
   font-size: 16px;
-  background: #eef3ff;
+  background: #ffffff;
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -261,9 +263,30 @@ button:hover {
   border: none;
   outline: none;
   border-radius: 18px;
-  background: #f0f4ff;
+  background: #fff;
   padding: 0 20px;
   font-size: 18px;
+}
+
+:is(.signup-form, .login-form) :is(input:not([type="hidden"]), select) {
+  background: var(--auth-field-background, #fff);
+  border: 1px solid var(--auth-field-border, #d6d1e8);
+}
+
+:is(.signup-form, .login-form) :is(input, select):focus {
+  --auth-field-background: var(--auth-lavender);
+  --auth-field-border: var(--auth-purple);
+}
+
+:is(.signup-form, .login-form) :is(input, select):is(:user-invalid, [aria-invalid="true"]),
+.signup-form input:has(+ .error-msg:not(:empty)) {
+  --auth-field-background: #fff4f4;
+  --auth-field-border: #d62f40;
+}
+
+:is(.signup-form, .login-form) input:is(:autofill, :-webkit-autofill) {
+  box-shadow: 0 0 0 100px var(--auth-field-background, #fff) inset;
+  -webkit-text-fill-color: #212529;
 }
 
 .login-form button {
@@ -273,14 +296,14 @@ button:hover {
   height: 50px;
   border: none;
   border-radius: 28px;
-  background: #fff3a6;
-  color: #000;
+  background: var(--auth-purple);
+  color: #ffffff;
   font-size: 24px;
   font-weight: bold;
 }
 
 .login-form input::placeholder {
-  color: #a5a5a5;
+  color: #878787be;
 }
 
 .login-form select {
@@ -322,7 +345,7 @@ button:hover {
 
 .email-modal-box {
     width: 370px;
-    background: white;
+    background: var(--auth-panel);
     border-radius: 10px;
     padding: 30px;
     text-align: center;
@@ -345,12 +368,21 @@ button:hover {
     margin-bottom: 20px;
 }
 
-.resend-btn {
-    background: #d9ecf7;
-    border: 1px solid #8eb3c7;
+.email-modal-box .resend-btn,
+.login-form .resend-btn {
+    background: var(--auth-lavender);
+    border: 1px solid var(--auth-purple);
+    color: #412b60;
     padding: 5px 15px;
     border-radius: 2px;
     font-size: 10px;
+}
+
+.signup-form button:enabled:hover,
+.login-form button:enabled:hover,
+.email-modal-box button:enabled:hover {
+  background: #615f9c;
+  color: #fff;
 }
 
 .login-form .resend-btn,
