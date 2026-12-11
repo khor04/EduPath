@@ -63,7 +63,9 @@
     <div class="stat-card">
       <h3>Target progress</h3>
       {% if target_gap is not none %}
-      <p>{{ "%.2f"|format(target_gap|abs) }}</p>
+      <p class="{{ 'target-above' if target_gap > 0 else 'target-below' if target_gap < 0 else 'target-met' }}">
+        {{ "%.2f"|format(target_gap|abs) }}
+      </p>
       <small class="stat-note">
         {% if target_gap > 0 %}
         CGPA points above your target.

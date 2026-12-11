@@ -1,32 +1,62 @@
-.upload-page {
-  max-width: 1050px;
+.main {
+  --upload-accent: #5146a5;
+  --upload-text: #1e293b;
+  --upload-muted: #526078;
+  --upload-border: #dce2ed;
+  --upload-tint: #eeebfa;
+  min-width: 0;
+  background: #f4f3fa;
+}
+
+.upload-page,
+.verification-section,
+.history-card,
+.history-actions {
+  max-width: 1160px;
   margin: 0 auto;
   width: 100%;
+  color: var(--upload-text);
 }
 
 .page-title,
 .section-title {
-  color: #7776B3;
-  font-size: 30px;
-  font-weight: 800;
+  font-size: 32px;
+  font-weight: 700;
   margin-bottom: 4px;
 }
 
+.section-title {
+  font-size: 22px;
+}
+
 .page-subtitle {
-  font-size: 13px;
+  color: var(--upload-muted);
+  font-size: 15px;
   margin-bottom: 18px;
 }
 
-.upload-card {
+.upload-card,
+.verification-section,
+.history-card {
   background: white;
-  padding: 25px;
-  margin-bottom: 45px;
+  border: 1px solid var(--upload-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgb(30 41 59 / 5%);
+  padding: clamp(14px, 3vw, 24px);
+}
+
+.upload-card,
+.verification-section {
+  margin-bottom: 24px;
 }
 
 .drop-zone {
-  border: 2px dashed #555;
-  border-radius: 18px;
-  height: 450px;
+  position: relative;
+  background: #faf9fd;
+  border: 2px dashed #a39bcf;
+  border-radius: 12px;
+  min-height: 280px;
+  padding: 24px 16px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -35,70 +65,97 @@
   text-align: center;
 }
 
+.drop-zone.drag-active {
+  background: var(--upload-tint);
+  border-color: var(--upload-accent);
+}
+
 .upload-icon {
-  font-size: 60px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  background: var(--upload-tint);
+  color: var(--upload-accent);
+  border-radius: 12px;
+  font-size: 36px;
 }
 
-.upload-note{
-padding:10px; 
-border-left:4px 
-solid #f39c12; 
-background:#fff8e1;
-}
 
-
-.drop-zone h3 {
+.drop-zone h2 {
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 700;
+  margin: 0;
 }
 
 .drop-zone p {
   font-size: 14px;
-  color: #555;
+  color: var(--upload-muted);
+  margin: 0;
+}
+
+.select-btn,
+.submit-btn {
+  background: var(--upload-accent);
+  color: white;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
 }
 
 .select-btn {
-  background: #7776B3;
-  color: white;
-  padding: 10px 24px;
-  border-radius: 7px;
-  cursor: pointer;
-  font-size: 15px;
+  margin-top: 10px;
+  padding-inline: 24px;
+  background: #7776b3;
+  font-weight: 400;
+  text-transform: uppercase;
 }
 
-.warning-msg {
-  margin-top: 18px;
-  background: #ffe5e5;
-  color: red;
+.select-btn:hover {
+  background: var(--upload-accent);
+}
+
+.submit-btn:hover {
+  background: #423987;
+}
+
+#pdfUpload:focus-visible + .select-btn {
+  outline: 2px solid var(--upload-accent);
+  outline-offset: 3px;
+}
+
+.drop-zone .upload-format {
+  margin-top: 16px;
   padding: 6px 12px;
+  background: #ffe5e5;
+  color: #b91c1c;
   font-size: 13px;
 }
 
-.upload-note {
-  font-size: 12px;
-  color: #666;
+.drop-zone .upload-note {
+  width: 100%;
   max-width: 500px;
+  padding: 10px 16px;
+  border-inline-start: 4px solid #f39c12;
+  background: #fff8e1;
+  color: #495057;
   line-height: 1.5;
-  margin-top: -2px;
-  margin-bottom: 10px;
 }
 
 .verification-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
 }
 
 .action-buttons {
   display: flex;
   gap: 12px;
-}
-
-.submit-btn {
-  padding: 8px 24px;
-  border-radius: 6px;
-  font-size: 16px;
-  cursor: pointer;
+  flex-shrink: 0;
 }
 
 .transcript-table {
@@ -340,9 +397,12 @@ background:#fff8e1;
     text-align: right;
 }
 
-.history-list P{
-  font-style: bold;
-  background-color: rgb(255, 168, 168);
+.history-empty {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: #f4f3fa;
+  color: var(--upload-muted);
 }
 
 details summary::-webkit-details-marker {
@@ -455,7 +515,6 @@ details[open] summary::before {
 
 @media (max-width: 768px) {
   .drop-zone {
-    height: auto;
     padding: 30px 15px;
   }
 
@@ -478,9 +537,8 @@ details[open] summary::before {
     gap: 8px;
   }
 
-  .page-title,
-  .section-title {
-    font-size: 24px;
+  .page-title {
+    font-size: 26px;
   }
 }
 

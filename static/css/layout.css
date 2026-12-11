@@ -167,7 +167,7 @@ body {
 /* Sidebar */
 .sidebar {
   --sidebar-border: #7776B3;
-  --sidebar-accent: #1c5f9c;
+  --sidebar-accent: #ffffff;
   width: 270px;
   background: #f4f3fa;
   border-inline-end: 1px solid var(--sidebar-border);
@@ -209,7 +209,7 @@ body {
 }
 
 .sidebar .menu li a:hover {
-  background: #8c8bb6;
+  background: #9898c0;
 }
 
 .sidebar .menu li a:focus-visible {

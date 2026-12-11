@@ -12,9 +12,9 @@ if (gpaCtx) {
       datasets: [{
         label: "GPA",
         data: dashboardGpaValues,
-        borderColor: "#7776B3",
-        backgroundColor: "#7776B3",
-        pointBackgroundColor: "#7776B3",
+        borderColor: "#5146a5",
+        backgroundColor: "#5146a5",
+        pointBackgroundColor: "#5146a5",
         pointRadius: 5,
         tension: 0.35
       }]
@@ -50,8 +50,8 @@ if (gpaCtx) {
 // ================================
 function getHistogramColors(userIndex) {
   return Array(8)
-    .fill("#c7d6ef")
-    .map((color, index) => (index === userIndex ? "#4c78c8" : color));
+    .fill("#dcd7f4")
+    .map((color, index) => (index === userIndex ? "#5146a5" : color));
 }
 
 // ================================
@@ -73,7 +73,7 @@ const youAreHerePlugin = {
 
     ctx.save();
     ctx.font = "bold 12px sans-serif";
-    ctx.fillStyle = "#4c78c8";
+    ctx.fillStyle = "#5146a5";
     ctx.textAlign = "center";
     ctx.fillText("You're here", x, y);
 
@@ -82,7 +82,7 @@ const youAreHerePlugin = {
     ctx.lineTo(x + 4, y + 4);
     ctx.lineTo(x, y + 10);
     ctx.closePath();
-    ctx.fillStyle = "#4c78c8";
+    ctx.fillStyle = "#5146a5";
     ctx.fill();
     ctx.restore();
   }

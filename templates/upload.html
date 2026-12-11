@@ -12,31 +12,30 @@
 
   <h1 class="page-title">Transcript Upload</h1>
   <p class="page-subtitle">
-    Upload your result transcript, auto-extract your grades, and save in the system.
+    Upload a PDF from the MAYA Portal, then review your extracted grades before saving.
   </p>
 
   <!-- Upload Box -->
   <div class="upload-card">
     <div class="drop-zone">
-      <i class="bi bi-file-earmark-arrow-up upload-icon"></i>
+      <i class="bi bi-file-earmark-arrow-up upload-icon" aria-hidden="true"></i>
 
-      <h3>Drag and drop your transcript here</h3>
-      <p>Download transcript record from the MAYA Portal.</p>
+      <h2>Drag and drop your transcript here</h2>
 
       <p class="upload-note">
         <strong>Note:</strong><br>
         You may upload full transcript records or by semester.<br>
         The system will automatically organize and analyse your data.<br>
-        <strong>For best accuracy, uploading a complete transcript is strongly recommended.</strong>.
+        <strong>For best accuracy, uploading a complete transcript is strongly recommended.</strong>
       </p>
 
-      <label for="pdfUpload" class="select-btn">SELECT PDF</label>
-      <input type="file" id="pdfUpload" name="pdf" accept=".pdf" hidden>
+      <input type="file" id="pdfUpload" name="pdf" accept=".pdf" class="visually-hidden" aria-describedby="uploadFormat">
+      <label for="pdfUpload" class="select-btn">Select PDF</label>
 
-      <div class="warning-msg">
-        <i class="bi bi-exclamation-circle"></i>
-        Only PDF files are supported for verification
-      </div>
+      <p id="uploadFormat" class="upload-format">
+        <i class="bi bi-exclamation-circle" aria-hidden="true"></i>
+         PDF files only
+      </p>
     </div>
   </div>
 
@@ -47,7 +46,7 @@
 
   <div class="verification-header">
     <div>
-      <h1 class="section-title">Transcript Verification & Editing</h1>
+      <h2 class="section-title">Transcript Verification & Editing</h2>
       <p class="page-subtitle">
         Review the extracted course data before final submission. You may edit directly on the table if certain
         information is extracted wrongly.<br><br>
@@ -116,7 +115,7 @@
     {% endfor %}
 
     {% else %}
-    <p>No transcript upload history yet.</p>
+    <p class="history-empty">No transcript uploads yet.</p>
     {% endif %}
 
   </div>
