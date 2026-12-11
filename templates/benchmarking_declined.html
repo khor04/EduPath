@@ -18,7 +18,7 @@
 
     <form method="POST" action="{{ url_for('benchmark.benchmark_consent') }}">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit" name="choice" value="yes" class="btn btn-primary">
+        <button type="submit" name="choice" value="yes" class="btn benchmark-primary">
             Change Sharing Preference
         </button>
     </form>

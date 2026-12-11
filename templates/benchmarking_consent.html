@@ -37,7 +37,7 @@
 
     <form method="POST" action="{{ url_for('benchmark.benchmark_consent') }}" class="d-flex flex-column align-items-center gap-2 mt-4">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <button type="submit" name="choice" value="yes" class="btn btn-primary w-100">
+        <button type="submit" name="choice" value="yes" class="btn benchmark-primary w-100">
             Share Anonymously
         </button>
         <button type="submit" name="choice" value="no" class="btn btn-outline-secondary w-100">

@@ -1,4 +1,7 @@
 .career-page {
+  --career-accent: #5146a5;
+  --career-hover: #615f9c;
+  --career-lavender: #ebe3f7;
   max-width: 1050px;
   margin: 0 auto;
 }
@@ -45,7 +48,23 @@
 }
 
 .career-png-btn:hover {
-  background: #f2f2fb;
+  background: var(--career-lavender);
+  color: var(--career-accent);
+}
+
+.career-upload-btn {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #7776b3;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--career-hover);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--career-hover);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-focus-shadow-rgb: 119, 118, 179;
+  --bs-btn-border-radius: 28px;
+  --bs-btn-font-weight: 700;
 }
 
 .section-label {
@@ -164,7 +183,7 @@ margin-bottom: 20px;
 }
 
 .growth-top i {
-  color: #168bd1;
+  color: var(--career-accent);
 }
 
 .progress-bar {
@@ -176,7 +195,7 @@ margin-bottom: 20px;
 
 .progress-bar div {
   height: 100%;
-  background: #168bd1;
+  background: var(--career-accent);
   border-radius: 10px;
 }
 
@@ -208,7 +227,7 @@ margin-bottom: 20px;
 }
 
 .career-card:hover {
-  box-shadow: 0 4px 14px rgba(22, 139, 209, 0.18);
+  box-shadow: 0 4px 14px rgb(81 70 165 / 18%);
 }
 
 /* Top matches: a light green tint and green left edge mark rank, not a claim about
@@ -283,7 +302,7 @@ margin-bottom: 20px;
   top: 14px;
   right: 14px;
   font-size: 16px;
-  color: #168bd1;
+  color: var(--career-accent);
   cursor: pointer;
 }
 
@@ -395,9 +414,9 @@ margin-bottom: 20px;
 }
 
 .strength-buttons button {
-  border: 1px solid #168bd1;
-  background: #eef7ff;
-  color: #168bd1;
+  border: 1px solid var(--career-accent);
+  background: var(--career-lavender);
+  color: var(--career-accent);
   border-radius: 16px;
   padding: 6px 12px;
   font-size: 12px;
@@ -405,14 +424,15 @@ margin-bottom: 20px;
 }
 
 .strength-buttons button:hover {
-  background: #168bd1;
+  background: var(--career-hover);
   color: white;
 }
 
-.strength-buttons button.active{
-background: #168bd1;
+.strength-buttons button.active {
+  background: var(--career-accent);
   color: white;
-  font-weight: bold;}
+  font-weight: bold;
+}
 
 .career-title-row {
     display: flex;

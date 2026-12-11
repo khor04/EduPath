@@ -4,6 +4,21 @@
   margin: 0 auto;
 }
 
+.benchmark-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #7776b3;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #615f9c;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #615f9c;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-focus-shadow-rgb: 119, 118, 179;
+  --bs-btn-border-radius: 10px;
+  --bs-btn-font-weight: 700;
+}
+
 .page-title {
     color: #7776B3;
     font-size: 36px;
@@ -83,7 +98,7 @@
 }
 
 .mean-card {
-  background: #4578c9;
+  background: #615f9c;
   color: white;
   text-align: center;
   padding: 20px 16px;
@@ -204,6 +219,7 @@
   border-left: 4px solid #e8b84c;
 }
 
+/*when peer comparison is unavailable*/
 .motivation-box.info {
   background-color: #f4f4f8;
   color: #666;

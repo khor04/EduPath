@@ -17,8 +17,8 @@ const radarChart = new Chart(radarCtx, useBars ? {
     datasets: [{
       label: "Skill Score",
       data: careerRadarValues,
-      backgroundColor: "rgba(22, 139, 209, 0.75)",
-      borderColor: "#168bd1",
+      backgroundColor: "rgba(81, 70, 165, 0.75)",
+      borderColor: "#5146a5",
       borderWidth: 1,
       borderRadius: 4,
       barThickness: 34,
@@ -49,9 +49,9 @@ const radarChart = new Chart(radarCtx, useBars ? {
     datasets: [{
       label: "Skill Score",
       data: careerRadarValues,
-      backgroundColor: "rgba(22, 139, 209, 0.18)",
-      borderColor: "#168bd1",
-      pointBackgroundColor: "#168bd1",
+      backgroundColor: "rgba(81, 70, 165, 0.18)",
+      borderColor: "#5146a5",
+      pointBackgroundColor: "#5146a5",
       pointRadius: 5,
     }]
   },

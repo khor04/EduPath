@@ -27,9 +27,9 @@ function showNotEnoughDataModal() {
 // ================================
 function getHistogramColors(userIndex) {
   return Array(8)
-    .fill("#c7d6ef")
+    .fill("#ddd5f3")
     .map((color, index) =>
-      index === userIndex ? "#4c78c8" : color
+      index === userIndex ? "#5146a5" : color
     );
 }
 
@@ -55,7 +55,7 @@ const youAreHerePlugin = {
 
     ctx.save();
     ctx.font = "bold 12px sans-serif";
-    ctx.fillStyle = "#4c78c8";
+    ctx.fillStyle = "#5146a5";
     ctx.textAlign = "center";
     ctx.fillText("You're here", x, y);
 
@@ -65,7 +65,7 @@ const youAreHerePlugin = {
     ctx.lineTo(x + 4, y + 4);
     ctx.lineTo(x, y + 10);
     ctx.closePath();
-    ctx.fillStyle = "#4c78c8";
+    ctx.fillStyle = "#5146a5";
     ctx.fill();
     ctx.restore();
   }
@@ -130,7 +130,7 @@ function initMeanChart() {
         // border color matches the card background so segments read
         // as one continuous ring cut into two arcs, not two shapes.
         backgroundColor: ["#FFFFFF", "rgba(255, 255, 255, 0.22)"],
-        borderColor: "#4578c9",
+        borderColor: "#615f9c",
         borderWidth: 3,
         borderRadius: 10,
         spacing: 3
@@ -325,7 +325,7 @@ async function loadTrend() {
             {
               label: "Your GPA",
               data: data.student,
-              borderColor: "#168bd1",
+              borderColor: "#5146a5",
               tension: 0.3
             },
             {

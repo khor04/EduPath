@@ -319,13 +319,14 @@
   color: white;
   border: none;
   padding: 9px 18px;
-  border-radius: 6px;
+  border-radius:10px;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 700;
 }
 
 .tracker-btn:hover {
-  background: #66659f;
+  background: #615f9c;
 }
 
 .tracker-btn.secondary {
@@ -335,7 +336,12 @@
 }
 
 .tracker-btn.secondary:hover {
-  background: #f6f6fb;
+  background: #ebe3f7;
+}
+
+.add-course-form :is(input, select):focus {
+  background: #ebe3f7;
+  border-color: #7776b3;
 }
 
 /* ---- grade scale ---- */
