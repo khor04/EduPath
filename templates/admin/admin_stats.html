@@ -1,76 +1,84 @@
 {% extends "admin/admin_layout.html" %}
 
+{% macro breakdown(title, counts, total) %}
+<section class="admin-card platform-panel">
+    <h2>{{ title }}</h2>
+    {% for label, count in counts.items() %}
+    <div class="platform-breakdown-row">
+        <div class="platform-count-line">
+            <span>{{ label or 'Unspecified' }}</span>
+            <strong>{{ count }}</strong>
+        </div>
+        <progress class="platform-progress" value="{{ count }}" max="{{ total or 1 }}" aria-hidden="true"></progress>
+    </div>
+    {% else %}
+    <p class="empty-message">No users yet.</p>
+    {% endfor %}
+</section>
+{% endmacro %}
+
 {% block content %}
+{% set total = stats.total_users %}
+{% set verified_percent = (100 * stats.verified_users / total)|round|int if total else 0 %}
+{% set consented = stats.benchmark_participation['Consented'] %}
+{% set declined = stats.benchmark_participation['Declined'] %}
+{% set consent_share = 100 * consented / total if total else 0 %}
+{% set decided_share = 100 * (consented + declined) / total if total else 0 %}
 
-<h1 class="page-title">Platform Stats</h1>
-<p class="page-subtitle">Student registrations, account verification, and transcript coverage.</p>
+<div class="platform-stats">
+    <h1 class="page-title">Platform Stats</h1>
+    <p class="page-subtitle">Student registrations, account verification, and transcript coverage.</p>
 
-<div class="admin-stats-grid">
-    <div class="admin-stat-card">
-        <h3>Total Users</h3>
-        <p>{{ stats.total_users }}</p>
+    <div class="admin-stats-grid platform-scorecards">
+        <section class="admin-stat-card">
+            <i class="bi bi-people platform-stat-icon" aria-hidden="true"></i>
+            <h2>Total Users</h2>
+            <p>{{ total }}</p>
+            <span class="admin-stat-detail">Registered students</span>
+        </section>
+        <section class="admin-stat-card">
+            <i class="bi bi-shield-check platform-stat-icon" aria-hidden="true"></i>
+            <h2>Verified Accounts</h2>
+            <p>{{ verified_percent }}%</p>
+            <progress class="platform-progress" value="{{ stats.verified_users }}" max="{{ total or 1 }}" aria-hidden="true"></progress>
+            <span class="admin-stat-detail">{{ stats.verified_users }} of {{ total }} verified · {{ stats.unverified_users }} pending</span>
+        </section>
+        <section class="admin-stat-card">
+            <i class="bi bi-file-earmark-check platform-stat-icon" aria-hidden="true"></i>
+            <h2>Transcript Coverage</h2>
+            <p>{{ stats.transcript_percent }}%</p>
+            <progress class="platform-progress" value="{{ stats.transcript_users }}" max="{{ total or 1 }}" aria-hidden="true"></progress>
+            <span class="admin-stat-detail">{{ stats.transcript_users }} of {{ total }} student{% if total != 1 %}s{% endif %}</span>
+        </section>
     </div>
-    <div class="admin-stat-card">
-        <h3>Account Verification</h3>
-        <p>{{ stats.verified_users }} verified</p>
-        <span class="admin-stat-detail">{{ stats.unverified_users }} awaiting verification</span>
+
+    <div class="platform-breakdowns">
+        {{ breakdown('Users by Faculty', stats.users_by_faculty, total) }}
+        {{ breakdown('Users by Programme', stats.users_by_programme, total) }}
     </div>
-    <div class="admin-stat-card">
-        <h3>Students with a Transcript</h3>
-        <p>{{ stats.transcript_users }} of {{ stats.total_users }}</p>
-    </div>
+
+    <section class="admin-card platform-panel">
+        <h2>Consent on Transcript Data Sharing</h2>
+        {% if total %}
+        <div class="platform-consent">
+            <div class="platform-consent-ring" style="--consent-share: {{ consent_share }}%; --decided-share: {{ decided_share }}%" aria-hidden="true">
+                <div class="platform-consent-center">
+                    <strong>{{ consent_share|round|int }}%</strong>
+                    <span>Consented</span>
+                </div>
+            </div>
+            <dl class="platform-consent-legend">
+                {% for label, count in stats.benchmark_participation.items() %}
+                <div class="platform-count-line">
+                    <dt><span class="platform-consent-dot" aria-hidden="true"></span>{{ label }}</dt>
+                    <dd>{{ count }} ({{ (100 * count / total)|round|int }}%)</dd>
+                </div>
+                {% endfor %}
+            </dl>
+        </div>
+        {% else %}
+        <p class="empty-message">No users yet.</p>
+        {% endif %}
+    </section>
 </div>
-
-<div class="admin-breakdown-grid">
-
-    <div class="admin-card">
-        <p class="card-label">USERS BY FACULTY</p>
-        {% if not stats.users_by_faculty %}
-        <p class="empty-message">No users yet.</p>
-        {% else %}
-        <table class="admin-table">
-            {% for faculty, count in stats.users_by_faculty.items() %}
-            <tr>
-                <td>{{ faculty }}</td>
-                <td class="admin-count-cell">{{ count }}</td>
-            </tr>
-            {% endfor %}
-        </table>
-        {% endif %}
-    </div>
-
-    <div class="admin-card">
-        <p class="card-label">USERS BY PROGRAMME</p>
-        {% if not stats.users_by_programme %}
-        <p class="empty-message">No users yet.</p>
-        {% else %}
-        <table class="admin-table">
-            {% for programme, count in stats.users_by_programme.items() %}
-            <tr>
-                <td>{{ programme }}</td>
-                <td class="admin-count-cell">{{ count }}</td>
-            </tr>
-            {% endfor %}
-        </table>
-        {% endif %}
-    </div>
-
-    <div class="admin-card">
-        <p class="card-label">CONSENT ON TRANSCRIPT DATA SHARING</p>
-        {% if not stats.benchmark_participation %}
-        <p class="empty-message">No users yet.</p>
-        {% else %}
-        <table class="admin-table">
-            {% for choice, count in stats.benchmark_participation.items() %}
-            <tr>
-                <td>{{ choice }}</td>
-                <td class="admin-count-cell">{{ count }}</td>
-            </tr>
-            {% endfor %}
-        </table>
-        {% endif %}
-    </div>
-
-</div>
-
 {% endblock %}
