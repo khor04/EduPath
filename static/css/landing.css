@@ -8,7 +8,7 @@
 body {
   min-height: 100vh;
   overflow-x: hidden;
-  background: #E8F9FF;
+  background: #f4f3fa;
   color: #111;
 }
 
@@ -83,22 +83,33 @@ body {
   font-weight: 700;
 }
 
-.nav-links a:first-child {
-  color: white;
+.register-btn,
+.login-btn {
+  padding: 9px clamp(12px, 3vw, 26px);
+  border-radius: 10px;
 }
 
 .register-btn {
-  background: #c9c3ff;
-  color: #111;
-  padding: 9px 26px;
-  border-radius: 7px;
+  background: #ebe3f7;
+  color: #5146a5;
 }
 
 .login-btn {
-  background: #fff7b8;
-  color: #111;
-  padding: 9px 26px;
-  border-radius: 7px;
+  background: #5146a5;
+  color: #fff;
+}
+
+.register-btn:hover {
+  background: #dfd0ef;
+}
+
+.login-btn:hover {
+  background: #403785;
+}
+
+.nav-links a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
 /* Hero */
