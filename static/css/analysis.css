@@ -120,7 +120,7 @@
   background: var(--analysis-purple);
   color: #fff;
   border: 1px solid transparent;
-  border-radius: 28px;
+  border-radius: 10px;
   font-weight: 700;
   padding: 8px 28px;
   cursor: pointer;
@@ -200,7 +200,7 @@
 .calculate-btn,
 .reset-btn {
   padding: 8px 32px;
-  border-radius: 28px;
+  border-radius: 10px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -356,7 +356,7 @@
   color: white;
   border: none;
   padding: 8px 16px;
-  border-radius: 28px;
+  border-radius: 10px;
   cursor: pointer;
   font-size: 13px;
 }
@@ -556,7 +556,7 @@
   background: var(--analysis-lavender);
   color: var(--analysis-accent);
   padding: 10px 16px;
-  border-radius: 28px;
+  border-radius: 10px;
   cursor: pointer;
   font-weight: 600;
 }
@@ -586,7 +586,7 @@
   color: white;
   border: none;
   padding: 12px 30px;
-  border-radius: 28px;
+  border-radius: 10px;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
