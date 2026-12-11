@@ -3,7 +3,7 @@
 {% block content %}
 
 <h1 class="page-title">Platform Stats</h1>
-<p class="page-subtitle">A quick snapshot of system-wide usage.</p>
+<p class="page-subtitle">Student registrations, account verification, and transcript coverage.</p>
 
 <div class="admin-stats-grid">
     <div class="admin-stat-card">
@@ -11,27 +11,13 @@
         <p>{{ stats.total_users }}</p>
     </div>
     <div class="admin-stat-card">
-        <h3>Verified Users</h3>
-        <p>{{ stats.verified_users }}</p>
-    </div>
-    <div class="admin-stat-card">
-        <h3>Unverified Users</h3>
-        <p>{{ stats.unverified_users }}</p>
+        <h3>Account Verification</h3>
+        <p>{{ stats.verified_users }} verified</p>
+        <span class="admin-stat-detail">{{ stats.unverified_users }} awaiting verification</span>
     </div>
     <div class="admin-stat-card">
         <h3>Students with a Transcript</h3>
-        <p class="admin-stat-percentage">{{ stats.transcript_percent }}%</p>
-        <span class="admin-stat-detail">{{ stats.transcript_users }} of {{ stats.total_users }} student{% if stats.total_users != 1 %}s{% endif %}</span>
-    </div>
-    <div class="admin-stat-card">
-        <h3>Students Using Target CGPA</h3>
-        <p class="admin-stat-percentage">{{ stats.target_cgpa_percent }}%</p>
-        <span class="admin-stat-detail">{{ stats.target_cgpa_users }} of {{ stats.total_users }} student{% if stats.total_users != 1 %}s{% endif %}</span>
-    </div>
-    <div class="admin-stat-card">
-        <h3>Students Using Grade Tracker</h3>
-        <p class="admin-stat-percentage">{{ stats.grade_tracker_percent }}%</p>
-        <span class="admin-stat-detail">{{ stats.grade_tracker_users }} of {{ stats.total_users }} student{% if stats.total_users != 1 %}s{% endif %}</span>
+        <p>{{ stats.transcript_users }} of {{ stats.total_users }}</p>
     </div>
 </div>
 
