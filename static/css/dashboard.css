@@ -1,5 +1,16 @@
+.main {
+  --dashboard-accent: #5146a5;
+  --dashboard-text: #1e293b;
+  --dashboard-muted: #526078;
+  --dashboard-border: #dce2ed;
+  --dashboard-tint: #eeebfa;
+  min-width: 0;
+  background: #f4f3fa;
+}
+
 .dashboard-page {
-  max-width: 1050px;
+  color: var(--dashboard-text);
+  max-width: 1160px;
   margin: 0 auto;
 }
 
@@ -7,66 +18,103 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 18px;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
 }
 
 .page-title {
-  color: #7776B3;
-  font-size: 34px;
-  font-weight: 800;
+  color: var(--dashboard-text);
+  font-size: 32px;
+  font-weight: 700;
   margin-bottom: 4px;
 }
 
 .page-subtitle {
-  font-size: 12px;
+  color: var(--dashboard-muted);
+  font-size: 15px;
+  margin: 0;
 }
 
 .updated-text {
-  font-size: 15px;
-  margin-top: 15px;
+  color: var(--dashboard-muted);
+  font-size: 13px;
+  margin: 0;
 }
 
 /* Top statistics */
 .stats-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-  margin-bottom: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card,
+.dashboard-card,
+.insight-card,
+.summary-card {
+  border: 1px solid var(--dashboard-border);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgb(30 41 59 / 5%);
 }
 
 .stat-card {
   background: white;
-  padding: 18px 10px;
+  padding: 18px;
   min-height: 120px;
-  text-align: center;
   display: flex;
   flex-direction: column;
   justify-content: space-between; /* 🔥 key */
 }
 
 .stat-card h3 {
-  font-size: 17px;
-  font-weight: 800;
+  color: var(--dashboard-muted);
+  font-size: 14px;
+  font-weight: bold;
   margin-bottom: 0; /* remove margin push */
 }
 
 .stat-card p {
-  color: #c8d9ff;
-  font-size: 42px;
+  color: var(--dashboard-text);
+  font-size: clamp(28px, 3vw, 38px);
   font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
   margin: 0; /* 🔥 important */
 }
 
+.stat-card:first-child {
+  background: var(--dashboard-tint);
+}
+
+.stat-card:first-child p {
+  color: var(--dashboard-accent);
+}
+
+.stat-card .target-above {
+  color: #19793e;
+}
+
+.stat-card .target-below {
+  color: #b91c1c;
+}
+
+.stat-card .target-met {
+  color: #000;
+}
+
 .stat-card .stat-note {
-  color: #666;
-  font-size: 11px;
+  color: var(--dashboard-muted);
+  font-size: 12px;
   line-height: 1.35;
 }
 
 /* General cards */
 .dashboard-card {
   background: white;
-  padding: 18px;
+  min-width: 0;
+  padding: clamp(16px, 2.5vw, 24px);
   position: relative;
 }
 
@@ -122,7 +170,7 @@
 }
 
 .card-label {
-  color: #7776B3;
+  color: var(--dashboard-accent);
   font-size: 13px;
   font-weight: 800;
   margin-bottom: 5px;
@@ -130,7 +178,9 @@
 }
 
 .dashboard-card h2 {
-  font-size: 24px;
+  font-size: 22px;
+  font-weight: 700;
+  padding-right: 36px;
   margin-bottom: 12px;
 }
 
@@ -217,6 +267,7 @@
 .summary-card h3 {
   color: #7776B3;
   font-size: 17px;
+  font-weight: bold;
   margin-bottom: 12px;
 }
 
@@ -270,7 +321,7 @@
 /* Responsive */
 @media (max-width: 1000px) {
   .stats-row {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .benchmark-summary-grid {
@@ -295,7 +346,7 @@
     gap: 10px;
   }
 
-  .dashboard-actions {
+  .dashboard-header .dashboard-actions {
     align-items: flex-start;
     width: 100%;
   }
@@ -328,18 +379,39 @@
 }
 
 .preview-report-btn {
-  background: #f2f2f2;
+  background: white;
+  color: var(--dashboard-accent);
+  border: 1px solid var(--dashboard-border);
 }
 
 .download-report-btn {
-  background: #7776B3;
+  background: var(--dashboard-accent);
   color: white;
 }
 
 .share-report-btn {
   background: white;
-  color: #7776B3;
-  border: 1px solid #7776B3;
+  color: var(--dashboard-accent);
+  border: 1px solid var(--dashboard-border);
+}
+
+.preview-report-btn:hover,
+.share-report-btn:hover {
+  background: var(--dashboard-tint);
+}
+
+.download-report-btn:hover {
+  background: #423987;
+}
+
+@media (max-width: 420px) {
+  .stats-row {
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 12px;
+  }
 }
 
 /* Share Report dialog */

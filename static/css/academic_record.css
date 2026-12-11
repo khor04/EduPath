@@ -59,11 +59,25 @@
 }
 
 .record-upload-btn {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #7776b3;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #615f9c;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #615f9c;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-focus-shadow-rgb: 119, 118, 179;
+  --bs-btn-border-radius: 10px;
+  --bs-btn-padding-x: 10px;
+  --bs-btn-font-weight: 400;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  margin-bottom: 22px;
+  justify-content: center;
+  gap: 3px;
+  min-height: 40px;
+  margin-bottom: 20px;
 }
 
 .record-semesters {

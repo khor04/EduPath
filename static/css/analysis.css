@@ -1,4 +1,8 @@
 .analysis-page {
+  --analysis-purple: #7776b3;
+  --analysis-hover: #615f9c;
+  --analysis-accent: #5146a5;
+  --analysis-lavender: #ebe3f7;
   max-width: 1050px;
   margin: 0 auto;
 }
@@ -113,9 +117,11 @@
 }
 
 .save-btn {
-  background: #c2b6ff;
-  border: 1px solid #8b7fd1;
-  border-radius: 6px;
+  background: var(--analysis-purple);
+  color: #fff;
+  border: 1px solid transparent;
+  border-radius: 28px;
+  font-weight: 700;
   padding: 8px 28px;
   cursor: pointer;
 }
@@ -155,12 +161,12 @@
 .slider-input-row input[type="range"] {
   flex: 1;
   margin-top: 8px;
-  accent-color: #0984ff;
+  accent-color: var(--analysis-accent);
 }
 
 .slider-number-input {
   width: 70px;
-  color: #0984ff;
+  color: var(--analysis-accent);
   font-size: 20px;
   font-weight: 600;
   border: 1px solid #ccc;
@@ -194,18 +200,28 @@
 .calculate-btn,
 .reset-btn {
   padding: 8px 32px;
-  border-radius: 5px;
+  border-radius: 28px;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .calculate-btn {
-  background: #fff7cc;
-  border: 1px solid #999;
+  background: var(--analysis-purple);
+  color: #fff;
+  border: 1px solid transparent;
 }
 
 .reset-btn {
-  background: #eef6ff;
-  border: 1px solid #8ab6e8;
+  background: var(--analysis-lavender);
+  color: var(--analysis-accent);
+  border: 1px solid var(--analysis-purple);
+}
+
+.save-btn:enabled:hover,
+.calculate-btn:enabled:hover,
+.reset-btn:enabled:hover {
+  background: var(--analysis-hover);
+  color: #fff;
 }
 
 /* Result Box */
@@ -264,7 +280,7 @@
 
 .case-card h2 {
   font-size: 34px;
-  color: #0984ff;
+  color: var(--analysis-accent);
   margin-top: 3px;
 }
 
@@ -336,13 +352,18 @@
 }
 
 .course-sim-btn {
-  background: #7776B3;
+  background: var(--analysis-purple);
   color: white;
   border: none;
   padding: 8px 16px;
-  border-radius: 6px;
+  border-radius: 28px;
   cursor: pointer;
   font-size: 13px;
+}
+
+.course-sim-btn:enabled:hover {
+  background: var(--analysis-hover);
+  color: #fff;
 }
 
 .course-sim-btn:disabled {
@@ -357,8 +378,9 @@
   margin-left: auto;
 }
 
-.course-sim-clear-btn:hover {
+.course-sim-clear-btn:enabled:hover {
   background: #f5f5f5;
+  color: #666;
 }
 
 .course-sim-table {
@@ -429,8 +451,9 @@
   border: 1px solid #7776B3;
 }
 
-.scenario-save-btn:hover:not(:disabled) {
-  background: #f1eefc;
+.scenario-save-btn:enabled:hover {
+  background: var(--analysis-lavender);
+  color: var(--analysis-accent);
 }
 
 .scenario-save-btn:disabled {
@@ -507,7 +530,7 @@
 .ai-header h3 {
   font-size: 24px;
   margin-bottom: 5px;
-  color: #2563eb;
+  color: var(--analysis-accent);
 }
 
 .ai-header p {
@@ -530,16 +553,17 @@
 #addSemesterBtn {
   margin-top: 10px;
   border: none;
-  background: #e0f2fe;
-  color: #0369a1;
+  background: var(--analysis-lavender);
+  color: var(--analysis-accent);
   padding: 10px 16px;
-  border-radius: 8px;
+  border-radius: 28px;
   cursor: pointer;
   font-weight: 600;
 }
 
 #addSemesterBtn:hover {
-  background: #bae6fd;
+  background: var(--analysis-hover);
+  color: #fff;
 }
 
 .credit-balance {
@@ -558,37 +582,37 @@
 .ai-button-row button {
   position: relative; /* anchors .ai-pop-icon so it can escape the button's box */
   overflow: visible;
-  background: #2563eb;
+  background: var(--analysis-purple);
   color: white;
   border: none;
   padding: 12px 30px;
-  border-radius: 10px;
+  border-radius: 28px;
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 3px 10px rgb(119 118 179 / 30%);
 }
 
 .ai-button-row button:hover:not(:disabled) {
-  background: #1d4ed8;
+  background: var(--analysis-hover);
 }
 
 .ai-button-row button:disabled {
-  background: #c9d3e6;
-  color: #7c869c;
+  background: #dedbea;
+  color: #6c6680;
   cursor: not-allowed;
   box-shadow: none;
 }
 
 /* Higher specificity than the plain :disabled rule above -- while the
    Gemini call is in flight the button is disabled but should still read
-   as "actively working" (blue, animated dots) rather than inert/grayed
+   as "actively working" (purple, animated dots) rather than inert/grayed
    out like a normal disabled state. */
 .ai-button-row button.generating:disabled {
-  background: #2563eb;
+  background: var(--analysis-purple);
   color: white;
   cursor: wait;
-  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 3px 10px rgb(119 118 179 / 30%);
 }
 
 .thinking-dots {
@@ -789,7 +813,7 @@
 
 .ai-plan-table th {
   text-align: center;
-  background: #2563eb;
+  background: var(--analysis-accent);
   color: white;
   padding: 14px;
 }
@@ -821,8 +845,8 @@
 
 .ai-advice-box {
   margin-top: 25px;
-  background: #eff6ff;
-  border-left: 5px solid #2563eb;
+  background: var(--analysis-lavender);
+  border-left: 5px solid var(--analysis-accent);
   padding: 18px;
   border-radius: 10px;
 }
