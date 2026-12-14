@@ -1,9 +1,19 @@
 import re
 
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import (
+    Blueprint,
+    current_app,
+    flash,
+    redirect,
+    render_template,
+    request,
+    url_for,
+)
 from flask_login import current_user
 from extensions import db, limiter
 from models.contact import ContactMessage
+from models.users import User
+from routes.auth import send_email_in_background
 from utils.rate_limit import describe_wait, handle_rate_limited, seconds_until_retry
 
 info_bp = Blueprint("info", __name__)
@@ -94,6 +104,29 @@ def contact():
             user_id=current_user.user_id if current_user.is_authenticated else None
         ))
         db.session.commit()
+
+        admin_emails = [
+            email for (email,) in db.session.query(User.email)
+            .filter_by(is_admin=True)
+            .all()
+        ]
+        if not admin_emails:
+            current_app.logger.warning(
+                "Contact message was saved, but no administrator account exists"
+            )
+        else:
+            subject = "New EduPath Contact Us Message"
+            body = (
+                "A new message was submitted through the EduPath Contact Us form.\n\n"
+                f"Name: {values['name']}\n"
+                f"Email: {values['email']}\n\n"
+                "Message:\n"
+                f"{values['message']}\n"
+            )
+            for admin_email in admin_emails:
+                send_email_in_background(
+                    admin_email, subject, body, "Contact form notification"
+                )
 
         flash("Message sent successfully!", "success")
 
