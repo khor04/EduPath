@@ -16,9 +16,14 @@ more hops than really exist would let a visitor fake their IP by sending their
 own X-Forwarded-For header. Local `python app.py` runs don't go through here,
 since there is no proxy in front of them.
 """
+
 from werkzeug.middleware.proxy_fix import ProxyFix
 
 from app import create_app
+from utils.memory_monitor import start_memory_monitor
 
 app = create_app()
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)
+
+# Log memory every 60 seconds
+start_memory_monitor(interval=60)
