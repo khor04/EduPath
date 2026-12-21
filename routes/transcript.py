@@ -926,6 +926,17 @@ def extract_transcript_data(all_words):
 
             # Search rows belonging to this course
             course_y = course_code_word["y0"]
+            next_course_y = min(
+                (
+                    word["y0"]
+                    for other_row in rows
+                    if other_row is not row
+                    for word in other_row["words"]
+                    if is_course_code(word["text"].strip())
+                    and word["y0"] > course_y
+                ),
+                default=None
+            )
 
             for other_row in rows:
 
@@ -941,6 +952,17 @@ def extract_transcript_data(all_words):
                     continue
 
                 if other_y > course_y + 16:
+                    break
+
+                # In some UM layouts, the next course's description starts
+                # just above its code baseline. Don't absorb that leading
+                # line into this course's name.
+                if (
+                    other_row is not row
+                    and other_y > course_y
+                    and next_course_y is not None
+                    and other_y >= next_course_y - 7
+                ):
                     break
 
                 # A wrapped name continuation row never starts
