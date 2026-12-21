@@ -9,6 +9,7 @@ from extensions import db, limiter
 from models.transcript import Transcript
 from models.semester import Semester
 from models.course import Course
+from models.users import User
 from models.target_cgpa import TargetCGPA
 from models.skill_profile import SkillProfile
 from models.career_recommendation import CareerRecommendation
@@ -1126,9 +1127,19 @@ def save_transcript():
     # =====================================================
     validation_errors = []
     validated_semesters = []
+    seen_semester_keys = set()
 
     for sem in data["semesters"]:
         sem_label = f"Sem {sem.get('semester_no')} {sem.get('academic_session')}"
+        semester_key = (sem.get("semester_no"), sem.get("academic_session"))
+
+        if semester_key in seen_semester_keys:
+            validation_errors.append(
+                f"{sem_label}: this semester appears more than once in the upload."
+            )
+            continue
+
+        seen_semester_keys.add(semester_key)
         courses = sem.get("courses", [])
 
         if len(courses) > MAX_COURSES_PER_SEMESTER:
@@ -1177,6 +1188,13 @@ def save_transcript():
         # =====================================================
         # STEP 1: LOAD EXISTING DATA (NO DB WRITE YET)
         # =====================================================
+        # Serialize transcript saves for this user. Without the row lock,
+        # two simultaneous requests can both see no existing semesters and
+        # each insert a complete copy before either transaction commits.
+        db.session.query(User.user_id).filter(
+            User.user_id == current_user.user_id
+        ).with_for_update().one()
+
         existing_semesters = (
             Semester.query
             .join(Transcript)

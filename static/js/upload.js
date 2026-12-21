@@ -272,6 +272,9 @@ function toggleHistory(header) {
 
 //finalize verified data and save to database
 document.getElementById("finalizeBtn").addEventListener("click", function () {
+    const finalizeButton = this;
+    if (finalizeButton.disabled) return;
+
     const semesters = [];
     const errors = [];
 
@@ -351,6 +354,7 @@ document.getElementById("finalizeBtn").addEventListener("click", function () {
 
     console.log(semesters);
 
+    finalizeButton.disabled = true;
     fetch("/save-transcript", {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-CSRFToken": getCsrfToken() },
@@ -391,6 +395,13 @@ document.getElementById("finalizeBtn").addEventListener("click", function () {
 
             alert(msg || "Transcript processed successfully");
             location.reload();
+        })
+        .catch(err => {
+            console.error(err);
+            alert("Failed to save transcript. Please try again.");
+        })
+        .finally(() => {
+            finalizeButton.disabled = false;
         });
 });
 
