@@ -63,7 +63,7 @@
   --bs-btn-active-bg: var(--career-hover);
   --bs-btn-active-border-color: transparent;
   --bs-btn-focus-shadow-rgb: 119, 118, 179;
-  --bs-btn-border-radius: 28px;
+  --bs-btn-border-radius: 10px;
   --bs-btn-font-weight: 700;
 }
 

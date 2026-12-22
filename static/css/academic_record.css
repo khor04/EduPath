@@ -17,6 +17,21 @@
   margin-bottom: 20px;
 }
 
+.academic-primary {
+    --bs-btn-color: #fff;
+  --bs-btn-bg: #7776b3;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #615f9c;
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #615f9c;
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-focus-shadow-rgb: 119, 118, 179;
+  --bs-btn-border-radius: 10px;
+  --bs-btn-font-weight: 700;
+}
+
 .record-summary {
   display: flex;
   align-items: center;
