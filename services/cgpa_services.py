@@ -300,10 +300,11 @@ def detect_trend(history):
     """
     Classifies a chronological semester GPA history into a trend
     label. `history` is a list of dicts with a "gpa" key.
+    At least two semester GPAs are required to establish a trend.
     """
 
     if len(history) < 2:
-        return "Stable"
+        return "Insufficient Data"
 
     gpas = [h["gpa"] for h in history]  # eg: gpas = [3.53,3.81,4.0,4.0]
     deltas = [gpas[i + 1] - gpas[i] for i in range(len(gpas) - 1)]  # semester-to-semester changes
@@ -479,6 +480,7 @@ def determine_feasibility(current_cgpa, current_credits, target_cgpa, remaining_
         "Improving": 0.20,
         "Slightly Improving": 0.10,
         "Stable": 0.0,
+        "Insufficient Data": 0.0,
         "Volatile": -0.05,
         "Slightly Declining": -0.10,
         "Declining": -0.20,

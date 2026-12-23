@@ -36,6 +36,8 @@ document.addEventListener("DOMContentLoaded", function () {
         data: gpaValues,
         pointBackgroundColor: "#7776B3",
         borderColor: "#7776B3",
+        pointRadius: gpaValues.length === 1 ? 8 : 5,
+        pointHoverRadius: gpaValues.length === 1 ? 10 : 8,
         tension: 0.35
       }]
     },
@@ -620,6 +622,7 @@ async function generateAIPlan() {
 // Meaning Maps
 // ==========================
 const trendMeanings = {
+  "Insufficient Data": "At least two semester GPAs are needed to determine a performance trend.",
   "Improving": "GPA consistently rising across semesters.",
   "Slightly Improving": "GPA showing small but steady upward movement.",
   "Stable": "GPA remaining consistent with no clear direction.",

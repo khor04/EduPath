@@ -37,12 +37,16 @@ def analysis():
     )
 
     # GPA trend chart data
-    gpa_labels = [f"Sem {s.semester_no} ({s.academic_session})"
-                  for s in semesters]
-    gpa_values = [
-    float(sem.semester_gpa or 0)
-    for sem in semesters
+    graded_semesters = [s for s in semesters if s.semester_gpa is not None]
+    gpa_labels = [
+        f"Sem {s.semester_no} ({s.academic_session})"
+        for s in graded_semesters
     ]
+    gpa_values = [float(s.semester_gpa) for s in graded_semesters]
+    performance_trend = detect_trend([
+        {"gpa": float(s.semester_gpa)}
+        for s in graded_semesters
+    ])
 
     # Latest CGPA and completed credits
     cgpa_result = calculate_cgpa_credits(current_user.user_id)
@@ -59,7 +63,7 @@ def analysis():
     # altogether, so every past semester reached Gemini as "0 credits".
     semester_history = []
 
-    for sem in semesters:
+    for sem in graded_semesters:
         semester_history.append({
             "semester" : f"{sem.semester_no} ({sem.academic_session})",
             "gpa" : float(sem.semester_gpa or 0),
@@ -72,6 +76,7 @@ def analysis():
         semesters=semesters,   
         gpa_labels=gpa_labels,
         gpa_values=gpa_values,
+        performance_trend=performance_trend,
         missing_semesters=find_missing_semesters(semesters),
         current_cgpa=current_cgpa,
         current_credits=current_credits,
@@ -304,6 +309,7 @@ def generate_ai_plan():
         prompt_required_gpa = required_gpa if feasibility == "Impossible" else min(required_gpa, 4.0)
 
         trend_meanings = {
+            "Insufficient Data": "At least two semester GPAs are needed to determine a performance trend.",
             "Improving":          "GPA has been consistently rising across most semesters.",
             "Slightly Improving": "GPA shows a small but consistent upward movement.",
             "Stable":             "GPA has remained relatively consistent with no clear direction.",

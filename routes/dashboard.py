@@ -6,7 +6,7 @@ from flask_login import login_required, current_user
 from models.transcript import Transcript
 from models.semester import Semester
 from models.target_cgpa import TargetCGPA
-from services.cgpa_services import calculate_cgpa_credits, get_performance_alert, find_missing_semesters
+from services.cgpa_services import calculate_cgpa_credits, get_performance_alert, find_missing_semesters, detect_trend
 from services.classification_jobs import ensure_profile_build
 from services.career_services import (
     build_student_profile,
@@ -40,8 +40,9 @@ def dashboard():
     )
 
     # GPA trend chart data
-    gpa_labels = [f"Sem {s.semester_no} ({s.academic_session})" for s in semesters]
-    gpa_values = [float(sem.semester_gpa or 0) for sem in semesters]
+    graded_semesters = [s for s in semesters if s.semester_gpa is not None]
+    gpa_labels = [f"Sem {s.semester_no} ({s.academic_session})" for s in graded_semesters]
+    gpa_values = [float(s.semester_gpa) for s in graded_semesters]
 
     semester_options = [
         {
@@ -80,6 +81,12 @@ def dashboard():
     )
 
     performance_alert = get_performance_alert(current_user.user_id)
+    graded_gpas = [
+        {"gpa": float(s.semester_gpa)}
+        for s in semesters
+        if s.semester_gpa is not None
+    ]
+    performance_trend = detect_trend(graded_gpas)
 
     # Real Academic Strength/Weakness and Career Pathways -- same
     # pipeline the Career page uses, condensed for a glance-level
@@ -148,6 +155,7 @@ def dashboard():
         last_updated=last_updated,
         gpa_labels=gpa_labels,
         gpa_values=gpa_values,
+        performance_trend=performance_trend,
         missing_semesters=find_missing_semesters(semesters),
         has_skill_data=has_skill_data,
         skill_data_error=skill_data_error,

@@ -32,6 +32,13 @@
     <div class="chart-canvas-wrapper" style="position: relative; height: 340px;">
       <canvas id="gpaTrendChart"></canvas>
     </div>
+    {% if performance_trend == "Insufficient Data" %}
+    <p class="missing-sem-note">
+      <i class="bi bi-info-circle"></i>
+      Insufficient Data: at least two semester GPAs are needed to determine a performance trend.
+      The GPA point above shows your recorded result, but no trend can be determined yet.
+    </p>
+    {% endif %}
     {% else %}
     <div class="empty-message">
       No transcript data found. Please upload your transcript to generate GPA trend analysis and prediction. </div>
@@ -243,6 +250,7 @@
               <div id="trendGuide" class="guide-popup hidden">
                 <h4>Trend Guide</h4>
                 <ul>
+                  <li><b>Insufficient Data</b> – At least two semester GPAs are needed.</li>
                   <li><b>Improving</b> – GPA consistently increasing.</li>
                   <li><b>Slightly Improving</b> – Small upward trend.</li>
                   <li><b>Stable</b> – GPA remains consistent.</li>

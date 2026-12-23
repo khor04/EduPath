@@ -15,7 +15,8 @@ if (gpaCtx) {
         borderColor: "#5146a5",
         backgroundColor: "#5146a5",
         pointBackgroundColor: "#5146a5",
-        pointRadius: 5,
+        pointRadius: dashboardGpaValues.length === 1 ? 8 : 5,
+        pointHoverRadius: dashboardGpaValues.length === 1 ? 10 : 8,
         tension: 0.35
       }]
     },

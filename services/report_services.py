@@ -20,6 +20,7 @@ from services.classification_jobs import ensure_profile_build, is_building
 
 
 TREND_NARRATIVES = {
+    "Insufficient Data": "There is not enough semester data to determine a performance trend. Upload a transcript covering at least two graded semesters for trend analysis.",
     "Improving": "The student demonstrates a consistent improvement trend across semesters, reflecting strong academic momentum.",
     "Slightly Improving": "The student shows a gradual improvement trend across semesters, with performance trending upward.",
     "Stable": "The student's performance has remained consistent across semesters, showing steady academic stability.",
