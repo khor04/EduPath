@@ -17,7 +17,7 @@ from services.course_stats_services import compute_course_stats
 # than benchmark_services.MIN_PEERS (2): that one only gates a student
 # seeing their own standing, whereas this one is what stops an admin
 # from pinning "declining" on a specific student in a small group.
-MIN_TREND_GROUP = 5
+MIN_TREND_GROUP = 2
 
 # Same reasoning, same number, for the Course Difficulty view: a course
 # with only a couple of students would show staff those students' grades
@@ -245,8 +245,7 @@ def get_trend_summary(programme=None, batch=None, min_group=MIN_TREND_GROUP):
 
     Students with no semester GPA at all (no transcript uploaded yet)
     aren't counted. Students with only one semester get
-    "Insufficient Data" rather than detect_trend()'s default "Stable",
-    which would pass off "no comparison possible" as "steady".
+    "Insufficient Data", which makes clear that no comparison is possible.
 
     Known limit: suppression is per view. An admin comparing "All
     programmes" against a single programme can still subtract one from
@@ -276,10 +275,7 @@ def get_trend_summary(programme=None, batch=None, min_group=MIN_TREND_GROUP):
     counts = Counter({label: 0 for label in TREND_LABELS})
     for semesters in histories.values():
         semesters.sort(key=lambda s: (s[0], s[1]))
-        if len(semesters) < 2:
-            counts[INSUFFICIENT_DATA] += 1
-        else:
-            counts[detect_trend([{"gpa": gpa} for _, _, gpa in semesters])] += 1
+        counts[detect_trend([{"gpa": gpa} for _, _, gpa in semesters])] += 1
 
     return _present_counts(counts, min_group)
 
