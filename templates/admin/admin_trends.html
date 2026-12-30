@@ -71,7 +71,15 @@
     <table class="admin-table">
         {% for row in summary.rows %}
         <tr>
-            <td class="trend-label-cell">{{ row.label }}</td>
+            <td class="trend-label-cell">
+                {{ row.label }}
+                <details class="trend-info">
+                    <summary aria-label="About {{ row.label }}">
+                        <i class="bi bi-info-circle" aria-hidden="true"></i>
+                    </summary>
+                    <span class="trend-description">{{ row.description }}</span>
+                </details>
+            </td>
             <td class="trend-bar-cell">
                 <div class="trend-bar-track">
                     <div class="trend-bar trend-bar--{{ row.label | lower | replace(' ', '-') }}"
@@ -85,10 +93,9 @@
 </div>
 
 <p class="trend-footnote">
-    Trends use the same rule as the student's own dashboard alert. "Volatile" is a separate
-    pattern and is not counted as declining. "Insufficient Data" means only one semester
-    is recorded, so no trend can be determined. Students who have not uploaded a
-    transcript are not counted.
+    The dashboard checks for Volatile first and excludes those students from the declining count.
+    The 75% rule ignores semesters when GPA stayed the same. Average changes include them.
+    Only students with a recorded semester GPA are included.
 </p>
 </div>
 

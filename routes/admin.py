@@ -81,6 +81,7 @@ def admin_trends():
 @admin_required
 def admin_courses():
     options = get_course_filter_options()
+    query = request.args.get("q", "").strip()
 
     # Same rule as /trends: only values the dropdowns could have
     # produced, anything else falls back to the default.
@@ -101,5 +102,6 @@ def admin_courses():
         selected_programme=programme,
         selected_session=session,
         selected_sort=sort,
+        query=query,
         summary=get_course_difficulty(programme=programme, session=session, sort=sort),
     )

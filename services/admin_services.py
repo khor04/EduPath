@@ -16,15 +16,16 @@ from services.course_stats_services import compute_course_stats
 INSUFFICIENT_DATA = "Insufficient Data"
 
 # Display order, best -> worst, with the no-verdict bucket last.
-TREND_LABELS = [
-    "Improving",
-    "Slightly Improving",
-    "Stable",
-    "Volatile",
-    "Slightly Declining",
-    "Declining",
-    INSUFFICIENT_DATA,
-]
+TREND_DESCRIPTIONS = {
+    "Improving": "GPA rose overall and at least 75% of changes were increases.",
+    "Slightly Improving": "GPA rose by at least 0.05 points per semester on average, but fewer than 75% of changes were increases.",
+    "Stable": "The average change was under 0.05 points in either direction and no stronger pattern applied.",
+    "Volatile": "GPA rose and fell. The largest rise and largest drop together exceeded 0.50 points.",
+    "Slightly Declining": "GPA fell by at least 0.05 points per semester on average, but fewer than 75% of changes were decreases.",
+    "Declining": "GPA fell overall and at least 75% of changes were decreases.",
+    INSUFFICIENT_DATA: "Only one semester GPA is available. A trend needs at least two.",
+}
+TREND_LABELS = list(TREND_DESCRIPTIONS)
 
 # "Volatile" is intentionally not in here: an unstable GPA pattern isn't
 # the same claim as a downward one.
@@ -176,7 +177,7 @@ def get_trend_summary(programme=None, batch=None):
         "total_students": len(histories),
         "declining_display": str(sum(counts[label] for label in DECLINING_LABELS)),
         "rows": [
-            {"label": label, "display": str(counts[label]),
+            {"label": label, "description": TREND_DESCRIPTIONS[label], "display": str(counts[label]),
              "bar_pct": round(counts[label] / largest * 100)}
             for label in TREND_LABELS
         ],

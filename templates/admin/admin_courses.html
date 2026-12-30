@@ -17,6 +17,10 @@
 
 <form method="get" class="admin-card trend-filter">
     <label>
+        Search courses
+        <input type="search" id="courseSearch" name="q" value="{{ query }}" placeholder="Course code or name">
+    </label>
+    <label>
         Programme
         <select name="programme">
             <option value="">All programmes</option>
@@ -58,6 +62,7 @@
 
 {% else %}
 
+<p id="courseSearchStatus" role="status" class="course-muted"></p>
 <div id="courseExport" class="export-section">
 <div class="export-header">
     <h2>Course Difficulty</h2>
@@ -65,6 +70,7 @@
         Programme: {{ selected_programme or "All programmes" }}
         &middot; First taken in: {{ selected_session or "All sessions" }}
         &middot; Sorted by: {{ options.sorts[selected_sort] }}
+        <span id="courseExportSearch"></span>
     </p>
     <p>EduPath Admin &middot; Generated <span class="export-date"></span></p>
 </div>
@@ -132,6 +138,7 @@
 
 {% endif %}
 
+<script src="{{ url_for('static', filename='js/admin_courses.js') }}"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="{{ url_for('static', filename='js/admin_export.js') }}"></script>
 

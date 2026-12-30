@@ -223,8 +223,7 @@ def my_courses():
     ])
 
 
-@analysis_bp.route("/api/simulate-cgpa", methods=["POST"])
-@login_required
+@analysis_bp.route("/api/simulate-cgpa", methods=["POST"]) #handle per-course CGPA simulator requests 
 def simulate_cgpa_route():
 
     data = request.get_json()

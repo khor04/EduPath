@@ -168,10 +168,10 @@ def compute_semester_gpa(courses):
 
     for course in courses:
 
-        if isinstance(course, dict):
+        if isinstance(course, dict):#for newly extracted upload data, it read credit and grade point using .get
             credit = float(course.get("credits") or 0)
             points = float(course.get("grade_point") or 0)
-        else:
+        else:#it treat course as database object, it read credit and grade point using .attribute
             credit = float(course.credit_hour or 0)
             points = float(course.grade_point or 0)
 

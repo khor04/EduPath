@@ -195,7 +195,8 @@ body {
   color: #7776B3;
 }
 
-.trend-filter select {
+.trend-filter select,
+.trend-filter input[type="search"] {
   min-width: 220px;
   max-width: 100%;
   padding: 8px 10px;
@@ -230,12 +231,48 @@ body {
 }
 
 .trend-label-cell {
-  white-space: nowrap;
+  width: 36%;
+  white-space: normal;
   font-weight: 600;
 }
 
+.trend-info {
+  display: inline;
+}
+
+.trend-info summary {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #57569b;
+  cursor: pointer;
+  vertical-align: middle;
+  list-style: none;
+}
+
+.trend-info summary::-webkit-details-marker {
+  display: none;
+}
+
+.trend-info summary:hover,
+.trend-info summary:focus-visible,
+.trend-info[open] summary {
+  background: #ededfa;
+}
+
+.trend-description {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #555568;
+}
+
 .trend-bar-cell {
-  width: 100%;
+  width: 54%;
 }
 
 .trend-bar-track {
