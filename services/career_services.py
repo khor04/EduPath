@@ -1007,6 +1007,41 @@ def _career_match_tier(similarity):
     return "Moderate Match", "moderate"
 
 
+def _rank_all_occupations(student_vector, occupation_vectors, occupations, top_n, excluded_codes=None):
+    excluded_codes = excluded_codes or set()
+    scored = []
+    for soc_code, occ_vector in occupation_vectors.items():
+        if soc_code in excluded_codes:
+            continue
+        similarity = _cosine_similarity(student_vector, occ_vector)
+        if similarity < MIN_CAREER_SIMILARITY:
+            continue
+        scored.append((soc_code, occ_vector, similarity))
+
+    scored.sort(key=lambda row: row[2], reverse=True)
+
+    results = []
+    for soc_code, occ_vector, similarity in scored[:top_n]:
+        top_concepts = _top_contributing_concepts(student_vector, occ_vector, top_n=3)
+        matched_competencies = list(dict.fromkeys(
+            CONCEPT_TO_COMPETENCY[key] for key in top_concepts if key in CONCEPT_TO_COMPETENCY
+        ))
+        tier, tier_class = _career_match_tier(similarity)
+
+        results.append({
+            "onet_soc_code": soc_code,
+            "title": occupations[soc_code]["title"],
+            "description": occupations[soc_code]["description"],
+            "similarity": round(similarity, 4),
+            "match_percentage": round(similarity * 100, 1),
+            "tier": tier,
+            "tier_class": tier_class,
+            "matched_competencies": matched_competencies,
+        })
+
+    return results
+
+
 def _rank_programme_careers(student_vector, programme_careers, occupation_vectors, occupations, top_n):
     """
     Ranks the careers a programme officially leads to (services/
@@ -1129,39 +1164,40 @@ def match_careers(user_id, top_n=10, profile=None):
     if programme_careers:
         return _rank_programme_careers(student_vector, programme_careers, occupation_vectors, occupations, top_n)
 
-    # Score every occupation first (cheap -- just the cosine calc), then
-    # only compute "why it matched" for the occupations that actually
-    # make the cut. Ranking the top contributing concepts is wasted
-    # work for the ~900 occupations that won't be shown.
-    scored = []
-    for soc_code, occ_vector in occupation_vectors.items():
-        similarity = _cosine_similarity(student_vector, occ_vector)
-        if similarity < MIN_CAREER_SIMILARITY:
-            continue
-        scored.append((soc_code, occ_vector, similarity))
+    return _rank_all_occupations(
+        student_vector, occupation_vectors, occupations, top_n
+    )
 
-    scored.sort(key=lambda r: r[2], reverse=True)
 
-    results = []
-    for soc_code, occ_vector, similarity in scored[:top_n]:
-        top_concepts = _top_contributing_concepts(student_vector, occ_vector, top_n=5)
-        matched_competencies = list(dict.fromkeys(
-            CONCEPT_TO_COMPETENCY[key] for key in top_concepts if key in CONCEPT_TO_COMPETENCY
-        ))
-        tier, tier_class = _career_match_tier(similarity)
+def match_exploratory_careers(user_id, top_n=5, profile=None):
+    """
+    Ranks O*NET careers that are not already in the student's mapped
+    programme career list, using the same transcript-based profile.
 
-        results.append({
-            "onet_soc_code": soc_code,
-            "title": occupations[soc_code]["title"],
-            "description": occupations[soc_code]["description"],
-            "similarity": round(similarity, 4),
-            "match_percentage": round(similarity * 100, 1),
-            "tier": tier,
-            "tier_class": tier_class,
-            "matched_competencies": matched_competencies,
-        })
+    Returns no exploratory results when the programme has no mapped
+    career list; match_careers() already falls back to all occupations
+    for that case.
+    """
+    concept_profile = profile if profile is not None else build_student_profile(user_id)
+    if not concept_profile:
+        return []
 
-    return results
+    user = User.query.get(user_id)
+    programme_careers = get_programme_careers(user.programme) if user else None
+    if not programme_careers:
+        return []
+
+    student_vector = {
+        (row["concept_type"], row["concept_name"]): row["raw_score"]
+        for row in concept_profile
+    }
+    occupation_vectors, occupations = _get_occupation_vectors()
+    programme_codes = {career["onet_code"] for career in programme_careers}
+
+    return _rank_all_occupations(
+        student_vector, occupation_vectors, occupations, top_n,
+        excluded_codes=programme_codes,
+    )
 
 
 def save_career_recommendations(user_id, careers):

@@ -10,14 +10,15 @@ from services.career_services import (
     identify_improvement_courses,
     save_skill_profile,
     match_careers,
+    match_exploratory_careers,
     save_career_recommendations,
 )
 
 career_bp = Blueprint("career", __name__)
 
-# Career page layout: the top matches, then a smaller "you may also like" row.
-BEST_MATCH_COUNT = 3
-MORE_MATCH_COUNT = 2
+# Career page separates mapped programme pathways from exploratory skill matches.
+PROGRAMME_MATCH_COUNT = 5
+EXPLORATORY_MATCH_COUNT = 3
 
 
 def _career_rate_limit():
@@ -84,7 +85,12 @@ def career():
 
         strengths = top_strengths(competency_profile, top_n=5)
         improvement_courses = identify_improvement_courses(current_user.user_id, top_n=5)
-        careers = match_careers(current_user.user_id, top_n=BEST_MATCH_COUNT + MORE_MATCH_COUNT, profile=concept_profile)
+        careers = match_careers(
+            current_user.user_id, top_n=PROGRAMME_MATCH_COUNT, profile=concept_profile
+        )
+        exploratory_careers = match_exploratory_careers(
+            current_user.user_id, top_n=EXPLORATORY_MATCH_COUNT, profile=concept_profile
+        )
         save_skill_profile(current_user.user_id, competency_profile, top_n=5)
 
         save_career_recommendations(current_user.user_id, careers)
@@ -103,8 +109,7 @@ def career():
         strengths=strengths,
         improvement_courses=improvement_courses,
         careers=careers,
-        best_careers=careers[:BEST_MATCH_COUNT],
-        more_careers=careers[BEST_MATCH_COUNT:],
+        exploratory_careers=exploratory_careers,
         radar_labels=radar_labels,
         radar_values=radar_values,
     )

@@ -90,26 +90,20 @@
         <button class="career-png-btn" id="careerPngBtn" title="Download as PNG" onclick="downloadCareerSectionAsPng()">
             <i class="bi bi-download"></i>
         </button>
-        <p class="section-label">RECOMMENDED CAREER PATHWAYS</p>
-        <div class="career-title-row">
-            <h2>Top career matches for your programme</h2>
-        </div>
-        <p class="career-methodology-note">
-            These are the careers suggested for your programme, based on UM's career prospects list.
-            They are ranked by how well your transcript-based skill profile fits what each career
-            requires, measured against O*NET, a public occupational skills database. The percentage
-            shows how close the fit is. It is not a prediction of career success.
-        </p>
+        <p class="section-label">CAREER RECOMMENDATIONS</p>
 
-        {% if not careers %}
+        {% if not careers and not exploratory_careers %}
         <div class="empty-message">
             No career matches could be computed from your current transcript yet.
         </div>
         {% else %}
-        {% macro career_card(c, key, best=False) %}
+        {% macro career_card(c, key, label, match_type, best=False) %}
         <div class="career-card{% if best %} career-card-best{% endif %}">
             <i class="bi bi-info-circle career-info-icon" onclick="toggleCareerDescription('desc-{{ key }}')"></i>
             <div class="career-body">
+                <span class="career-match-badge{% if match_type == 'skill' %} career-match-badge-skill{% elif best %} career-match-badge-top{% endif %}">
+                    {{ label }}
+                </span>
                 <h3>{{ c.title }}</h3>
                 {% if c.also_titles %}
                 <p class="career-also-covers">
@@ -120,9 +114,9 @@
                     <strong>Closest O*NET occupation:</strong> {{ c.onet_title }}. {{ c.description }}
                 </p>
                 <p class="career-score">{{ c.match_percentage }}% profile similarity</p>
-                <strong>Why this matches you:</strong>
+                <strong>Top matching skill areas:</strong>
                 <ul>
-                    {% for competency in c.matched_competencies %}
+                    {% for competency in c.matched_competencies[:3] %}
                     <li>{{ competency }}</li>
                     {% endfor %}
                 </ul>
@@ -131,18 +125,39 @@
         </div>
         {% endmacro %}
 
-        <h3 class="career-group-heading">Best matches</h3>
+        {% if careers %}
+        <h2 class="career-group-heading">Careers Related to Your Programme</h2>
+        <p class="career-methodology-note">
+            Career pathways identified for your academic programme, ranked by profile similarity.
+            Similarity reflects how closely your transcript-based skill profile matches each
+            occupation's O*NET profile; it does not predict career success.
+        </p>
         <div class="career-grid">
-            {% for c in best_careers %}
-            {{ career_card(c, "best-" ~ loop.index, best=True) }}
+            {% for c in careers %}
+            {{ career_card(c, "programme-" ~ loop.index, "Top programme match" if loop.first else "Programme match", "programme", best=loop.first) }}
             {% endfor %}
         </div>
-        <h3 class="career-group-heading">Additional Compatible Pathways</h3>
-        <div class="career-grid">
-            {% for c in more_careers %}
-            {{ career_card(c, "more-" ~ loop.index) }}
-            {% endfor %}
-        </div>
+        {% endif %}
+
+        {% if exploratory_careers %}
+        <section class="exploratory-careers">
+            <h2 class="career-group-heading">Other Careers Matching Your Skills</h2>
+            <details class="exploratory-career-details">
+                <summary>Explore {{ exploratory_careers | length }} other career matches</summary>
+                <p class="career-methodology-note">
+                    These careers are outside your programme's mapped pathways but match concepts
+                    identified in your transcript-based skill profile. A similarity match does not
+                    necessarily mean you meet all occupation requirements or that your programme
+                    qualifies you for the career.
+                </p>
+                <div class="career-grid">
+                    {% for c in exploratory_careers %}
+                    {{ career_card(c, "explore-" ~ loop.index, "Skill match", "skill") }}
+                    {% endfor %}
+                </div>
+            </details>
+        </section>
+        {% endif %}
 
         {% endif %}
     </div>

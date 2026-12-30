@@ -297,6 +297,27 @@ margin-bottom: 20px;
   padding-right: 22px;
 }
 
+.career-match-badge {
+  display: inline-flex;
+  margin-bottom: 9px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #eeeaf8;
+  color: #5146a5;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.career-match-badge-top {
+  background: #e4f3e8;
+  color: #27753a;
+}
+
+.career-match-badge-skill {
+  background: #e8f0fb;
+  color: #315d91;
+}
+
 .career-info-icon {
   position: absolute;
   top: 14px;
@@ -498,6 +519,30 @@ margin-bottom: 20px;
   font-weight: bold;
   margin: 22px 0 12px;
   color: #0f460e;
+}
+
+.exploratory-careers {
+  margin-top: 30px;
+  padding-top: 8px;
+  border-top: 1px solid #e3e3f5;
+}
+
+.exploratory-career-details {
+  border: 1px solid #e3e3f5;
+  border-radius: 8px;
+  background: #faf9fd;
+  padding: 12px 16px;
+}
+
+.exploratory-career-details summary {
+  color: var(--career-accent);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.exploratory-career-details[open] summary {
+  margin-bottom: 16px;
 }
 
 .career-also-covers {
