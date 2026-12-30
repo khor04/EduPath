@@ -13,19 +13,6 @@ from models.tracked_course import TrackedCourse
 from services.cgpa_services import detect_trend, FAIL_GRADES, GRADE_POINTS
 from services.course_stats_services import compute_course_stats
 
-# Anonymity floor for the Performance Trends view. Deliberately stricter
-# than benchmark_services.MIN_PEERS (2): that one only gates a student
-# seeing their own standing, whereas this one is what stops an admin
-# from pinning "declining" on a specific student in a small group.
-MIN_TREND_GROUP = 2
-
-# Same reasoning, same number, for the Course Difficulty view: a course
-# with only a couple of students would show staff those students' grades
-# almost one by one. Like Performance Trends, this view counts every
-# non-admin student, whatever their sharing choice (which only governs
-# what other students can see) -- so the floor is what protects them.
-MIN_COURSE_GROUP = MIN_TREND_GROUP
-
 INSUFFICIENT_DATA = "Insufficient Data"
 
 # Display order, best -> worst, with the no-verdict bucket last.
@@ -157,101 +144,8 @@ def get_trend_filter_options():
     return {"programmes": distinct(User.programme), "batches": distinct(User.batch)}
 
 
-# Internal key: Slightly Declining + Declining treated as ONE unit for
-# suppression, because the page shows their sum as the headline.
-_DECLINING_UNIT = "declining-total"
-
-
-def _pins_a_cell(units, hidden, min_group):
-    """
-    True if some hidden unit's true value could be worked out from what
-    the page shows: the overall total, every visible unit, and the
-    public rule for hidden ones (a genuinely small unit is 1..min_group-1;
-    one hidden only to protect a neighbour is >= min_group).
-
-    Simple interval arithmetic: the hidden units must add up to a known
-    remainder, so each one is squeezed between its own bounds and what
-    the others leave over. Pinned when that range is a single value.
-    """
-    if not hidden:
-        return False
-
-    total = sum(units.values())
-    remainder = total - sum(n for unit, n in units.items() if unit not in hidden)
-    bounds = {
-        unit: (1, min_group - 1) if 0 < units[unit] < min_group else (min_group, remainder)
-        for unit in hidden
-    }
-    low_sum = sum(low for low, _ in bounds.values())
-    high_sum = sum(high for _, high in bounds.values())
-
-    for low, high in bounds.values():
-        narrowed_low = max(low, remainder - (high_sum - high))
-        narrowed_high = min(high, remainder - (low_sum - low))
-        if narrowed_low >= narrowed_high:
-            return True
-    return False
-
-
-def _hidden_units(units, min_group):
-    """
-    Which units (see _DECLINING_UNIT) must not show their real count.
-
-    Primary suppression: counts of 1..min_group-1. (A 0 says nothing
-    about an individual, so it stays visible.)
-
-    Complementary suppression: the page also shows the overall total,
-    so a lone hidden count would just be total minus the rest. While
-    any hidden count can still be pinned down (see _pins_a_cell), hide
-    one more: the smallest visible unit that fixes it, else the largest
-    one and check again. The declining headline is the number the
-    admin actually wants, so it is the last to go.
-
-    Returns None when even hiding every non-zero unit can't stop a
-    value being pinned down (only possible in very small groups, e.g.
-    12 students split 1/5/5/1) -- the caller then shows nothing.
-    """
-    hidden = {unit for unit, n in units.items() if 0 < n < min_group}
-
-    while _pins_a_cell(units, hidden, min_group):
-        candidates = sorted(
-            (unit for unit, n in units.items() if n > 0 and unit not in hidden),
-            key=lambda unit: (unit == _DECLINING_UNIT, units[unit]),
-        )
-        if not candidates:
-            return None
-
-        for unit in candidates:
-            if not _pins_a_cell(units, hidden | {unit}, min_group):
-                hidden.add(unit)
-                break
-        else:
-            hidden.add(([u for u in candidates if u != _DECLINING_UNIT] or candidates)[-1])
-
-    return hidden
-
-
-def get_trend_summary(programme=None, batch=None, min_group=MIN_TREND_GROUP):
-    """
-    Anonymous, counts-only breakdown of students' GPA trends for one
-    programme and/or batch (None = all).
-
-    Each student's trend is worked out from their semester GPAs with
-    the same detect_trend() the student's own dashboard alert uses, so
-    the two can't disagree. The per-student labels only exist inside
-    this function -- what comes back is counts per label, already
-    passed through the small-group suppression below, so nothing
-    student-level can reach a template.
-
-    Students with no semester GPA at all (no transcript uploaded yet)
-    aren't counted. Students with only one semester get
-    "Insufficient Data", which makes clear that no comparison is possible.
-
-    Known limit: suppression is per view. An admin comparing "All
-    programmes" against a single programme can still subtract one from
-    the other, so every group shown must independently clear
-    min_group.
-    """
+def get_trend_summary(programme=None, batch=None):
+    """Count each non-admin student with at least one semester GPA once."""
     query = (
         db.session.query(
             Transcript.user_id,
@@ -277,72 +171,17 @@ def get_trend_summary(programme=None, batch=None, min_group=MIN_TREND_GROUP):
         semesters.sort(key=lambda s: (s[0], s[1]))
         counts[detect_trend([{"gpa": gpa} for _, _, gpa in semesters])] += 1
 
-    return _present_counts(counts, min_group)
-
-
-def _present_counts(counts, min_group):
-    """
-    Turns true per-label counts into what the admin page may show.
-    Split out from get_trend_summary() so the suppression can be tested
-    without a database.
-    """
-    total = sum(counts.values())
-    result = {
-        "min_group": min_group,
-        "group_too_small": False,
-        "total_students": total,
-        "rows": [],
-        "declining_display": None,
+    largest = max(counts.values()) or 1
+    return {
+        "total_students": len(histories),
+        "declining_display": str(sum(counts[label] for label in DECLINING_LABELS)),
+        "rows": [
+            {"label": label, "display": str(counts[label]),
+             "bar_pct": round(counts[label] / largest * 100)}
+            for label in TREND_LABELS
+        ],
     }
 
-    units = {label: counts[label] for label in TREND_LABELS if label not in DECLINING_LABELS}
-    units[_DECLINING_UNIT] = sum(counts[label] for label in DECLINING_LABELS)
-    hidden = _hidden_units(units, min_group) if total >= min_group else None
-
-    if hidden is None:
-        result.update(group_too_small=True, total_students=None)
-        return result
-
-    # The two declining rows are only broken out when the headline is
-    # itself visible and neither part is a small non-zero count --
-    # otherwise showing one part next to the headline would give away
-    # the other.
-    show_declining_parts = (
-        _DECLINING_UNIT not in hidden
-        and all(counts[l] == 0 or counts[l] >= min_group for l in DECLINING_LABELS)
-    )
-
-    def is_hidden(label):
-        if label in DECLINING_LABELS:
-            return not show_declining_parts
-        return label in hidden
-
-    visible_counts = [counts[l] for l in TREND_LABELS if not is_hidden(l)]
-    largest = max(visible_counts + [1])
-
-    for label in TREND_LABELS:
-        n = counts[label]
-        if is_hidden(label):
-            # "<5" is only truthful for a genuinely small count; a
-            # complementary-hidden cell can be large, so don't imply it.
-            display = f"<{min_group}" if 0 < n < min_group and label not in DECLINING_LABELS else "Withheld"
-            result["rows"].append({"label": label, "display": display, "bar_pct": 0})
-        else:
-            result["rows"].append({
-                "label": label,
-                "display": str(n),
-                "bar_pct": round(n / largest * 100),
-            })
-
-    headline = units[_DECLINING_UNIT]
-    if _DECLINING_UNIT not in hidden:
-        result["declining_display"] = str(headline)
-    elif 0 < headline < min_group:
-        result["declining_display"] = f"<{min_group}"
-    else:
-        result["declining_display"] = "Withheld"
-
-    return result
 
 
 # ---------------------------------------------------------------------------
@@ -408,24 +247,14 @@ def get_course_difficulty(programme=None, session=None, sort=DEFAULT_COURSE_SORT
     Per-course grade spread and fail rate for the staff Course
     Difficulty view (see compute_course_stats() for exactly what is
     counted and why the fail rate can only understate).
-
-    Uses MIN_COURSE_GROUP, not the student-facing MIN_PEERS: a course
-    below it is never shown, and only the number of such courses
-    (`hidden_courses`) leaves this function. Each row carries counts
-    per grade band and nothing student-level.
-
-    Known limit, same as get_trend_summary(): suppression is per view.
-    Comparing "All programmes" with one programme can still be
-    subtracted, so every row shown must independently clear the floor.
     """
     every_course = compute_course_stats(
         programme=programme, session=session, min_students=1, consenting_only=False
     )
-    shown = [r for r in every_course if r["sample_size"] >= MIN_COURSE_GROUP]
-    shown.sort(key=COURSE_SORTS.get(sort, COURSE_SORTS[DEFAULT_COURSE_SORT])[1])
+    every_course.sort(key=COURSE_SORTS.get(sort, COURSE_SORTS[DEFAULT_COURSE_SORT])[1])
 
     rows = []
-    for course in shown:
+    for course in every_course:
         n = course["sample_size"]
         bands = []
         for band in GRADE_BANDS:
@@ -442,6 +271,4 @@ def get_course_difficulty(programme=None, session=None, sort=DEFAULT_COURSE_SORT
         "rows": rows,
         "bands": GRADE_BANDS,
         "fail_grades": [g for g in GRADE_POINTS if g in FAIL_GRADES],
-        "min_group": MIN_COURSE_GROUP,
-        "hidden_courses": len(every_course) - len(shown),
     }
