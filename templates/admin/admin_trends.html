@@ -4,7 +4,7 @@
 
 <h1 class="page-title">Academic Performance Trends</h1>
 <p class="page-subtitle">
-    Anonymous counts of students by GPA trend. No names, IDs or individual results are shown.
+    Student counts by GPA trend. Small groups may reveal individual trends.
 </p>
 
 <form method="get" class="admin-card trend-filter">
@@ -29,13 +29,11 @@
     <button type="submit" class="trend-filter-btn">Apply</button>
 </form>
 
-{% if summary.group_too_small %}
+{% if not summary.total_students %}
 
 <div class="admin-card">
     <p class="empty-message">
-        Too few students with grade data match this selection to show results without making
-        an individual student identifiable (fewer than {{ summary.min_group }}, or a split so
-        uneven that hidden counts could be worked out). Try a broader programme or batch.
+        No students with a recorded semester GPA match this selection.
     </p>
 </div>
 
@@ -90,9 +88,7 @@
     Trends use the same rule as the student's own dashboard alert. "Volatile" is a separate
     pattern and is not counted as declining. "Insufficient Data" means only one semester
     is recorded, so no trend can be determined. Students who have not uploaded a
-    transcript are not counted. Counts below {{ summary.min_group }} are shown as
-    "&lt;{{ summary.min_group }}", and a further value may be shown as "Withheld" so that
-    hidden counts cannot be worked out by subtraction.
+    transcript are not counted.
 </p>
 </div>
 
