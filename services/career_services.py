@@ -32,8 +32,6 @@ from services.programme_careers import get_programme_careers
 # first dashboard visit exhausting the old 20/day cap and crashing the
 # site for everyone else that day.
 MODEL_NAME = "gemini-3.5-flash-lite"
-CLASSIFY_PROMPT_VERSION = "v1"
-RELEVANCE_PROMPT_VERSION = "v2"
 
 # Initial design weights for relevance tiers -- NOT yet empirically
 # calibrated against real recommendation quality. Kept as named
@@ -464,13 +462,11 @@ def _classify_course_batch(batch):
             db.session.add(CourseSkillMapping(
                 course_code=course_code, course_title=course_title,
                 concept_type="skill", concept_name=s["name"], confidence=s["confidence"],
-                model_name=MODEL_NAME, prompt_version=CLASSIFY_PROMPT_VERSION,
             ))
         for k in knowledge:
             db.session.add(CourseSkillMapping(
                 course_code=course_code, course_title=course_title,
                 concept_type="knowledge", concept_name=k["name"], confidence=k["confidence"],
-                model_name=MODEL_NAME, prompt_version=CLASSIFY_PROMPT_VERSION,
             ))
 
         try:
@@ -553,7 +549,6 @@ def _classify_relevance_batch(batch, programme):
 
         db.session.add(ProgrammeCourseRelevance(
             course_code=course_code, programme=programme, relevance_tier=tier,
-            model_name=MODEL_NAME, prompt_version=RELEVANCE_PROMPT_VERSION,
         ))
 
         try:

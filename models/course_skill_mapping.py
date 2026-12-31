@@ -12,9 +12,6 @@ class CourseSkillMapping(db.Model):
     concept_name  = db.Column(db.String(100), nullable=False)
     confidence    = db.Column(db.Float, nullable=False)   # LLM-assigned relevance score, not a calibrated probability
 
-    model_name    = db.Column(db.String(50), nullable=False)
-    prompt_version = db.Column(db.String(20), nullable=False)
-
     created_at    = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at    = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 

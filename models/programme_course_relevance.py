@@ -10,9 +10,6 @@ class ProgrammeCourseRelevance(db.Model):
 
     relevance_tier = db.Column(db.String(20), nullable=False)  # 'Core' / 'Related' / 'General'
 
-    model_name     = db.Column(db.String(50), nullable=False)
-    prompt_version = db.Column(db.String(20), nullable=False)
-
     created_at     = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at     = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
