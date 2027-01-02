@@ -223,7 +223,7 @@ COMPETENCY_GROUPS = {
     ],
 }
 
-CONCEPT_TO_COMPETENCY = {
+CONCEPT_TO_COMPETENCY = {   #map o*net concept to competency group, use both concept type and name
     concept_key: competency
     for competency, concept_keys in COMPETENCY_GROUPS.items()
     for concept_key in concept_keys
@@ -708,7 +708,7 @@ def build_competency_profile(profile):
         if competency is None:
             continue  # shouldn't happen -- COMPETENCY_GROUPS covers all 68 labels
 
-        totals[competency] = totals.get(competency, 0.0) + row["raw_score"]
+        totals[competency] = totals.get(competency, 0.0) + row["raw_score"] #raw_score are come from build_student_profile() which is already rounded to 3 decimal places
 
         courses_by_code = contributors.setdefault(competency, {})
         for c in row["courses"]:
@@ -891,14 +891,8 @@ def save_skill_profile(user_id, competency_profile, top_n=5):
     competency-shaped, so it doesn't fit this table's schema and isn't
     persisted for now; the /career route recomputes it fresh each time.
     """
-    latest_transcript = (
-        Transcript.query
-        .filter_by(user_id=user_id)
-        .order_by(Transcript.uploaded_at.desc())
-        .first()
-    )
-    if latest_transcript is None:
-        raise ValueError("Student has no transcript to attach this profile to.")
+    if not Transcript.query.filter_by(user_id=user_id).first():
+        raise ValueError("Student has no transcript.")
 
     strengths = top_strengths(competency_profile, top_n=top_n)
 
@@ -907,7 +901,6 @@ def save_skill_profile(user_id, competency_profile, top_n=5):
     for row in strengths:
         db.session.add(SkillProfile(
             user_id=user_id,
-            transcript_id=latest_transcript.transcript_id,
             skill_name=row["competency_name"],
             raw_score=row["raw_score"],
             percentage=row["percentage"],
@@ -1202,14 +1195,8 @@ def save_career_recommendations(user_id, careers):
     Existing rows are updated in place, and new rows are created only
     for careers not previously recommended to this student.
     """
-    latest_transcript = (
-        Transcript.query
-        .filter_by(user_id=user_id)
-        .order_by(Transcript.uploaded_at.desc())
-        .first()
-    )
-    if latest_transcript is None:
-        raise ValueError("Student has no transcript to attach these recommendations to.")
+    if not Transcript.query.filter_by(user_id=user_id).first():
+        raise ValueError("Student has no transcript.")
 
     # Bulk lookup instead of one query per career, same fix as the
     # course-mapping/relevance caches -- this was costing /career one
@@ -1231,11 +1218,9 @@ def save_career_recommendations(user_id, careers):
             existing.career_score = career["similarity"]
             existing.match_level = career["tier_class"]
             existing.rank = rank
-            existing.transcript_id = latest_transcript.transcript_id
         else:
             row = CareerRecommendation(
                 user_id=user_id,
-                transcript_id=latest_transcript.transcript_id,
                 career_name=career["title"],
                 career_score=career["similarity"],
                 match_level=career["tier_class"],

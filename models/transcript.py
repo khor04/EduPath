@@ -14,5 +14,3 @@ class Transcript(db.Model):
     # Relationships
     #SQLAlchemy relationships define ORM-level links between models for easier data access, but structure in Supabase is determined by foreign key constraints, not relationship declarations.
     semesters             = db.relationship('Semester', backref='transcript', lazy=True)
-    skill_profiles        = db.relationship('SkillProfile', backref='transcript', lazy=True)
-    career_recommendations = db.relationship('CareerRecommendation', backref='transcript', lazy=True)
